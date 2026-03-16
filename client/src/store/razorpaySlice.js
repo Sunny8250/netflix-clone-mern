@@ -10,7 +10,7 @@ const initialState = {
   verifySubscriptionLoading: false,
   isPaymentVerified: false,
   getPlanLoading: true,
-  plan: [{}],
+  plan: [],
 };
 
 export const GET_RAZORPAY_KEY = createAsyncThunk(
@@ -31,7 +31,7 @@ export const GET_RAZORPAY_KEY = createAsyncThunk(
       let errorMassage = error?.response?.data?.message;
       toast.error(errorMassage);
     }
-  }
+  },
 );
 
 // pass the plan id
@@ -43,7 +43,7 @@ export const CREATE_SUBSCRIPTION = createAsyncThunk(
     try {
       let response = await axiosInstance.post(
         `/payment/subscribe/${data.planId}`,
-        data
+        data,
       );
       // toast.promise(response, {
       //   loading: "Creating the subscription",
@@ -63,7 +63,7 @@ export const CREATE_SUBSCRIPTION = createAsyncThunk(
         ? toast.error(error?.response?.data?.message)
         : toast.error("Failed to create subscription");
     }
-  }
+  },
 );
 
 //
@@ -101,7 +101,7 @@ export const VERIFY_SUBSCRIPTION = createAsyncThunk(
           toast.error("Failed to verify subscription1")
         : toast.error("Failed to verify subscription2");
     }
-  }
+  },
 );
 
 const razoreSlice = createSlice({
@@ -144,7 +144,7 @@ const razoreSlice = createSlice({
         state.createSubscriptionLoading = false;
       })
       .addCase(CREATE_SUBSCRIPTION.rejected, (state, action) => {
-        state.createSbuscriptionLoading = false;
+        state.createSubscriptionLoading = false;
       })
 
       // verify subscription

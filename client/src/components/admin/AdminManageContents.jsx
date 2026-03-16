@@ -23,6 +23,8 @@ const AdminManageContents = () => {
     cast: [],
     releaseDate: "",
     originCountry: "",
+    videoUrl: "",
+    thumbnailUrl: "",
   });
   const [castInput, setCastInput] = useState("");
   const [genreInput, setGenreInput] = useState("");
@@ -33,9 +35,15 @@ const AdminManageContents = () => {
 
   const dispatch = useDispatch();
 
-  const allContents = useSelector((state) => state.adminManageContents.filteredContent);
-  const isContentLoading = useSelector((state) => state.adminManageContents.isLoading);
-  const isDisplayToggleLoading = useSelector((state) => state.adminManageContents.isDisplayToggleLoading);
+  const allContents = useSelector(
+    (state) => state.adminManageContents.filteredContent,
+  );
+  const isContentLoading = useSelector(
+    (state) => state.adminManageContents.isLoading,
+  );
+  const isDisplayToggleLoading = useSelector(
+    (state) => state.adminManageContents.isDisplayToggleLoading,
+  );
   const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
@@ -51,7 +59,7 @@ const AdminManageContents = () => {
   const handleInputChange = (event) => {
     const { name, value } = event.target;
     if (name === "genres") {
-      setGenreInput(value)
+      setGenreInput(value);
       return;
     }
     if (name === "cast") {
@@ -69,24 +77,23 @@ const AdminManageContents = () => {
       toast.error("please select a valid input");
       return;
     }
-    if(newContentData.genres.includes(genreInput)){
+    if (newContentData.genres.includes(genreInput)) {
       toast.error("genre is already added");
       return;
     }
-    if(newContentData.genres.length > 2){
+    if (newContentData.genres.length > 2) {
       toast.error("genres cannot be more than 3 ");
-        return;
+      return;
     }
     const newGenersArr = [...newContentData.genres, genreInput];
     setNewContentData({ ...newContentData, genres: newGenersArr });
     setGenreInput("");
   };
 
-  
   const handleRemoveGenres = (genre) => {
     const indexOfCastToBeRemoved = newContentData.genres.indexOf(genre);
     const newGeners = newContentData.genres.filter(
-      (item, index) => index !== indexOfCastToBeRemoved
+      (item, index) => index !== indexOfCastToBeRemoved,
     );
     setNewContentData({ ...newContentData, genres: newGeners });
   };
@@ -103,12 +110,10 @@ const AdminManageContents = () => {
   const handleRemoveCast = (castname) => {
     const indexOfCastToBeRemoved = newContentData.cast.indexOf(castname);
     const newCast = newContentData.cast.filter(
-      (item, index) => index !== indexOfCastToBeRemoved
+      (item, index) => index !== indexOfCastToBeRemoved,
     );
     setNewContentData({ ...newContentData, cast: newCast });
   };
-
-  
 
   const getSearch = (e) => {
     e.preventDefault();
@@ -153,19 +158,19 @@ const AdminManageContents = () => {
     }
     if (newContentData.description.length < 15) {
       toast.error(
-        "description: Content description must be at least 15 characters ❗"
+        "description: Content description must be at least 15 characters ❗",
       );
       return;
     }
     if (newContentData.director.length < 2) {
       toast.error(
-        "director: Content director must be at least 2 characters ❗"
+        "director: Content director must be at least 2 characters ❗",
       );
       return;
     }
     if (newContentData.contentType === "Series") {
       toast.error(
-        "series feature will be coming soon, please add only content type movie"
+        "series feature will be coming soon, please add only content type movie",
       );
       return;
     }
@@ -208,6 +213,8 @@ const AdminManageContents = () => {
       cast: [],
       releaseDate: "",
       originCountry: "",
+      videoUrl: "",
+      thumbnailUrl: "",
     });
     toggleModal(false);
   };
@@ -239,47 +246,50 @@ const AdminManageContents = () => {
               />
               <label htmlFor="genres">Genres:</label>
               <div>
-              <select
-                className="rounded w-[88%] border bg-transparent p-2 mr-4"
-                name="genres"
-                value={genreInput}
-                onChange={handleInputChange}
-              >
-                <option value="">Select an option</option>
-                <option value="Action">Action</option>
-                <option value="Anime">Anime</option>
-                <option value="Children & Family">Children & Family</option>
-                <option value="Classic">Classic</option>
-                <option value="Comedies">Comedies</option>
-                <option value="Documentaries">Documentaries</option>
-                <option value="Horror">Horror</option>
-                <option value="Dramas">Dramas</option>
-                <option value="Romantic">Romantic</option>
-                <option value="Sci-fi & Fantasy">Sci-fi & Fantasy</option>
-                <option value="Sports">Sports</option>
-                <option value="Thrillers">Thrillers</option>
-              </select>
+                <select
+                  className="mr-4 w-[88%] rounded border bg-transparent p-2"
+                  name="genres"
+                  value={genreInput}
+                  onChange={handleInputChange}
+                >
+                  <option value="">Select an option</option>
+                  <option value="Action">Action</option>
+                  <option value="Anime">Anime</option>
+                  <option value="Children & Family">Children & Family</option>
+                  <option value="Classic">Classic</option>
+                  <option value="Comedies">Comedies</option>
+                  <option value="Documentaries">Documentaries</option>
+                  <option value="Horror">Horror</option>
+                  <option value="Dramas">Dramas</option>
+                  <option value="Romantic">Romantic</option>
+                  <option value="Sci-fi & Fantasy">Sci-fi & Fantasy</option>
+                  <option value="Sports">Sports</option>
+                  <option value="Thrillers">Thrillers</option>
+                </select>
                 <div
                   onClick={handleAddGenres}
                   className="inline-block cursor-pointer rounded bg-[#E50914] px-4 py-2 text-white hover:bg-[#d4252e]"
                 >
                   Add
                 </div>
-              {newContentData.genres.length > 0 && (
-                <div className="flex flex-wrap">
-                  {newContentData.genres.map((genre, index) => (
-                    <div key={index} className="relative m-2 rounded bg-blue-200">
+                {newContentData.genres.length > 0 && (
+                  <div className="flex flex-wrap">
+                    {newContentData.genres.map((genre, index) => (
                       <div
-                        onClick={() => handleRemoveGenres(genre)}
-                        className="absolute -top-1 right-1 cursor-pointer"
+                        key={index}
+                        className="relative m-2 rounded bg-blue-200"
                       >
-                        x
+                        <div
+                          onClick={() => handleRemoveGenres(genre)}
+                          className="absolute -top-1 right-1 cursor-pointer"
+                        >
+                          x
+                        </div>
+                        <p className=" w-fit px-3 py-2">{genre}</p>
                       </div>
-                      <p className=" w-fit px-3 py-2">{genre}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
               </div>
 
               <label htmlFor="text">Description:</label>
@@ -289,6 +299,24 @@ const AdminManageContents = () => {
                 required
                 name="description"
                 value={newContentData.description}
+                onChange={handleInputChange}
+              />
+              <label htmlFor="videoUrl">Video URL:</label>
+              <input
+                className="rounded border bg-transparent p-2"
+                type="text"
+                name="videoUrl"
+                placeholder="Enter video link"
+                value={newContentData.videoUrl}
+                onChange={handleInputChange}
+              />
+              <label htmlFor="thumbnailUrl">Thumbnail URL:</label>
+              <input
+                className="rounded border bg-transparent p-2"
+                type="text"
+                name="thumbnailUrl"
+                placeholder="Enter thumbnail image link"
+                value={newContentData.thumbnailUrl}
                 onChange={handleInputChange}
               />
               <label htmlFor="cast">Cast:</label>
@@ -306,21 +334,24 @@ const AdminManageContents = () => {
                 >
                   Add
                 </div>
-              {newContentData.cast.length > 0 && (
-                <div className="flex flex-wrap">
-                  {newContentData.cast.map((castname, index) => (
-                    <div key={index} className="relative m-2  rounded  bg-blue-200">
+                {newContentData.cast.length > 0 && (
+                  <div className="flex flex-wrap">
+                    {newContentData.cast.map((castname, index) => (
                       <div
-                        onClick={() => handleRemoveCast(castname)}
-                        className="absolute -top-1 right-1 cursor-pointer"
+                        key={index}
+                        className="relative m-2  rounded  bg-blue-200"
                       >
-                        x
+                        <div
+                          onClick={() => handleRemoveCast(castname)}
+                          className="absolute -top-1 right-1 cursor-pointer"
+                        >
+                          x
+                        </div>
+                        <p className=" w-fit px-3 py-2">{castname}</p>
                       </div>
-                      <p className=" w-fit px-3 py-2">{castname}</p>
-                    </div>
-                  ))}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
               </div>
 
               <label htmlFor="contentType"> Content Type:</label>
@@ -508,7 +539,7 @@ const AdminManageContents = () => {
                 allContents.contents.map((content, index) => {
                   return (
                     <tr
-                      key={index}
+                      key={content._id}
                       className={
                         (index + 1) % 2 === 0 ? "bg-[#342e2b]" : "bg-[#2e2f3a]"
                       }
@@ -519,10 +550,15 @@ const AdminManageContents = () => {
                       <td className="flex items-center gap-4 px-4 py-3">
                         <img
                           className="h-16 w-32 rounded-xl object-center"
-                          src={content?.thumbnail[0].thumbnailUrl}
+                          src={
+                            content.thumbnailUrl ||
+                            "client/src/assets/logos/netflix_logo.png"
+                          }
+                          // src={content?.thumbnail[0].thumbnailUrl}
                           alt=""
                         />
-                        {content.name}
+                        {content?.name || "No Name"}
+                        {/* {content.name} */}
                       </td>
                       <td className="px-4 py-3">{content.contentType}</td>
                       <td className="px-4 py-3">{content.language}</td>

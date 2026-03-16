@@ -17,7 +17,7 @@ const PlanForm = () => {
   const navigate = useNavigate();
 
   const [buttonLoading, setButtonLoading] = useState(false);
-  const [selectedPlan, setSelectedPlan] = useState({});
+  const [selectedPlan, setSelectedPlan] = useState(null);
   const RAZORPAY_KEY = useSelector((state) => state.razorpay.razorPayKey);
   const SUBSCRIPTION_ID = useSelector((state) => state.razorpay.subscriptionId);
   const PLANS = useSelector((state) => state.razorpay.plan);
@@ -43,7 +43,9 @@ const PlanForm = () => {
   }, [dispatch]);
 
   useEffect(() => {
+    if (PLANS && PLANS.length > 0) {
     setSelectedPlan(PLANS[0]);
+  }
   }, [PLANS]);
 
   useEffect(() => {
@@ -58,6 +60,12 @@ const PlanForm = () => {
   };
 
   const handleSubmit = () => {
+
+    if (!selectedPlan?.planId) {
+    toast.error("Please select a plan first");
+    return;
+  }
+
     dispatch(GET_RAZORPAY_KEY());
     dispatch(CREATE_SUBSCRIPTION({ planId: selectedPlan.planId }));
   };
@@ -153,18 +161,18 @@ const PlanForm = () => {
                   >
                     <div
                       className={
-                        selectedPlan.planName === e.planName
+                        selectedPlan?.planName === e.planName
                           ? "flex h-[76]  gap-3 rounded-t-md border-gray-200 bg-gradient-to-r from-red-600 to-purple-600 px-3  py-4"
                           : "flex h-[76] gap-3 rounded-t-md border-gray-200 bg-gradient-to-r from-cyan-500 to-blue-500 px-3 py-4"
                       }
                     >
-                      {selectedPlan.planName === e.planName ? (
+                      {selectedPlan?.planName === e.planName ? (
                         <AiOutlineCheckCircle />
                       ) : null}
                       <div>
                         <p
                           className={
-                            selectedPlan.planName === e.planName
+                            selectedPlan?.planName === e.planName
                               ? "text-xl font-bold text-white "
                               : "text-xl font-bold"
                           }

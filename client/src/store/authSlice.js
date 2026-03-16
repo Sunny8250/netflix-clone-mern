@@ -164,6 +164,7 @@ const authSlice = createSlice({
         state.loading = false; // Ensure loading is set regardless
       })
       .addCase(SIGN_UP.rejected, (state, action) => {
+        console.log("Signup Error:", action.payload);
         state.loading = false;
         console.error("Signup Error:", action.payload);
       })

@@ -13,13 +13,15 @@ const PieChart = () => {
 
   const data = {
     labels:
-      Object.keys(usersData).length && Object.keys(usersData?.data?.plans),
+      // Object.keys(usersData).length && Object.keys(usersData?.data?.plans),
+      Object.keys(usersData?.data?.plans || {}),
     datasets: [
       {
         label: "Popularity",
         data:
-          Object.keys(usersData).length &&
-          Object.values(usersData?.data?.plans),
+        Object.values(usersData?.data?.plans || {}),
+          // Object.keys(usersData).length &&
+          // Object.values(usersData?.data?.plans),
         backgroundColor: [
           "#f44336",
           "#9c27b0",

@@ -14,6 +14,7 @@ const UserRegistration = () => {
   const [signUpData, setSignUpData] = useState({
     email: localStorage.getItem("netflixCloneEmail") || "",
     password: "",
+    role: "USER",
   });
 
   const loading = useSelector((state) => state.auth.loading);
@@ -57,7 +58,8 @@ const UserRegistration = () => {
         toast.error(response?.message || "Signup failed. Please try again.");
       }
     } catch (error) {
-      toast.error("An unexpected error occurred. Please try again.");
+      // toast.error("An unexpected error occurred. Please try again.");
+      toast.error(error);
     }
   };
 

@@ -27,7 +27,7 @@ const Watch = () => {
       ) : (
         currentContent && (
           <VideoController
-            contentURL={currentContent.contentUrl}
+            contentURL={currentContent.videoUrl}
             thumbnailURL={currentContent.thumbnailUrl}
           />
         )
